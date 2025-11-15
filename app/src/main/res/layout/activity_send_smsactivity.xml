@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activites.SendSMSActivity">
+    <androidx.appcompat.widget.Toolbar
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/toolbar"
+        android:background="@color/green"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/nrTelId"
+        android:text="nr telefonu"
+        android:layout_below="@id/toolbar"/>
+
+    <EditText
+        android:id="@+id/form_phone"
+        android:layout_width="match_parent"
+        android:layout_height="73sp"
+        android:layout_below="@+id/nrTelId"
+        android:autofillHints="Nr tel"
+        android:text="(650) 555-1212"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/trescId"
+        android:layout_below="@+id/form_phone"
+        android:text="tresc sms"/>
+
+    <EditText
+        android:id="@+id/form_content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/trescId"
+        android:autofillHints="tesc SMS"
+        android:text="tresc sms"/>
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/form_content"
+        android:id="@+id/send_sms"
+        android:text="wyslij sms">
+
+    </Button>
+</RelativeLayout>

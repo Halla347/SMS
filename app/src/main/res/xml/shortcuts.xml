@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="send_sms"
+        android:enabled="true"
+        android:icon="@drawable/baseline_sms_24"
+        android:shortcutShortLabel="@string/send_sms_short_label">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.example.sms4g1"
+            android:targetClass="com.example.sms4g1.activites.SendSMSActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="send_email"
+        android:enabled="true"
+        android:icon="@drawable/outline_alternate_email_24"
+        android:shortcutShortLabel="@string/send_email_short_label">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.example.sms4g1"
+            android:targetClass="com.example.sms4g1.activites.SendEmailActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="send_mms"
+        android:enabled="true"
+        android:icon="@drawable/baseline_mms_24"
+        android:shortcutShortLabel="@string/send_mms_short_label">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.example.sms4g1"
+            android:targetClass="com.example.sms4g1.activites.SendMMSActivity" />
+    </shortcut>
+</shortcuts>

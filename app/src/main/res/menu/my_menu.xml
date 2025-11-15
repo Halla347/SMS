@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/send_sms"
+        android:title="Wyslij sms"
+        app:showAsAction="never"/>
+    <item
+        android:id="@+id/send_MMS"
+        android:title="Wyslij MMS"
+        app:showAsAction="never"/>
+    <item
+        android:id="@+id/send_Email"
+        android:title="Wyslij email"
+        app:showAsAction="never"/>
+    <item
+        android:id="@+id/recive_sms"
+        android:title="odbierz sms"
+        app:showAsAction="never"/>
+    <item
+        android:id="@+id/call"
+        android:title="zadzwon"
+        app:showAsAction="never"/>
+</menu>

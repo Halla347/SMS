@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activites.SendEmailActivity">
+    <androidx.appcompat.widget.Toolbar
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/toolbar"
+        android:background="@color/green"/>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/nrTelId"
+        android:text="adres email"
+        android:layout_below="@id/toolbar"/>
+    <EditText
+        android:id="@+id/form_email"
+        android:layout_width="match_parent"
+        android:layout_height="73sp"
+        android:layout_below="@+id/nrTelId"
+        android:autofillHints="Nr tel"
+        android:text="przyklad@wp.pl"/>
+
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/tytulId"
+        android:layout_below="@+id/form_email"
+        android:text="tytyul maila"/>
+
+    <EditText
+        android:id="@+id/form_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/tytulId"
+        android:autofillHints="tesc SMS"
+        android:text="tresc sms"/>
+
+
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:id="@+id/trescId"
+        android:layout_below="@+id/form_title"
+        android:text="tresc sms"/>
+
+    <EditText
+        android:id="@+id/form_content"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/trescId"
+        android:autofillHints="tesc Email"
+        android:text="tresc sms"/>
+
+
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/form_content"
+        android:id="@+id/send_email"
+        android:text="wyslij email" />
+</RelativeLayout>
