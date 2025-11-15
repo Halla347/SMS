@@ -19,6 +19,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.sms4g1.MainActivity;
 import com.example.sms4g1.R;
+import com.example.sms4g1.adapters.MenuExcracted;
 
 public class SendSMSActivity extends AppCompatActivity {
     private static final String TAG = "ESEMES";
@@ -70,20 +71,9 @@ public class SendSMSActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        if (item.getItemId() == R.id.send_sms){
-            Intent intent = new Intent(getApplicationContext(), SendSMSActivity.class);
-            startActivity(intent);
-        }if (item.getItemId() == R.id.send_Email){
-            Intent intent = new Intent(getApplicationContext(), SendEmailActivity.class);
-            startActivity(intent);
-        }if (item.getItemId() == R.id.recive_sms) {
-            Intent intent = new Intent(getApplicationContext(), SMSReceiverActivity.class);
-            startActivity(intent);
-        }if (item.getItemId() == R.id.send_MMS) {
-            Intent intent = new Intent(getApplicationContext(), SendMMSActivity.class);
-            startActivity(intent);
+        if (MenuExcracted.handleMenuSelection(this, item)) {
+            return true;
         }
-
         return super.onOptionsItemSelected(item);
     }
 }

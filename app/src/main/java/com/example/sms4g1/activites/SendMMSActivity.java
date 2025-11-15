@@ -1,6 +1,8 @@
 package com.example.sms4g1.activites;
 
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.Menu;
@@ -20,6 +22,9 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.sms4g1.R;
+import com.example.sms4g1.adapters.MenuExcracted;
+
+import java.util.List;
 
 public class SendMMSActivity extends AppCompatActivity {
 
@@ -51,22 +56,25 @@ public class SendMMSActivity extends AppCompatActivity {
 
         send_mms_button.setOnClickListener(v -> sendMmsWithIntent());
         attach_image_button.setOnClickListener(v -> openGallery());
-
-
     }
 
     private void openGallery() {
-        Intent intent = new Intent();
+        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         intent.setType("image/*");
-        intent.setAction(Intent.ACTION_GET_CONTENT);
-        startActivityForResult(Intent.createChooser(intent, "Select Picture"), PICK_IMAGE_REQUEST);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        startActivityForResult(intent, PICK_IMAGE_REQUEST);
     }
 
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == PICK_IMAGE_REQUEST && resultCode == RESULT_OK && data != null && data.getData() != null) {
+        if (requestCode == PICK_IMAGE_REQUEST && resultCode == RESULT_OK && data != null) {
             imageUri = data.getData();
+
+            // Zachowaj trwałe uprawnienie
+            getContentResolver().takePersistableUriPermission(
+                    imageUri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
             image_preview.setImageURI(imageUri);
             image_preview.setVisibility(View.VISIBLE);
         }
@@ -87,17 +95,28 @@ public class SendMMSActivity extends AppCompatActivity {
         }
 
         Intent intent = new Intent(Intent.ACTION_SEND);
+        intent.setType("image/*");
         intent.putExtra("address", phone_number);
         intent.putExtra("sms_body", message_content);
         intent.putExtra(Intent.EXTRA_TEXT, message_content);
         intent.putExtra(Intent.EXTRA_STREAM, imageUri);
-        intent.setType("image/*");
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+        List<ResolveInfo> resInfoList = getPackageManager()
+                .queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY);
+
+        for (ResolveInfo resolveInfo : resInfoList) {
+            grantUriPermission(
+                    resolveInfo.activityInfo.packageName,
+                    imageUri,
+                    Intent.FLAG_GRANT_READ_URI_PERMISSION
+            );
+        }
 
         try {
             startActivity(Intent.createChooser(intent, "Send MMS"));
-        } catch (android.content.ActivityNotFoundException ex) {
-            Toast.makeText(this, "MMS failed", Toast.LENGTH_SHORT).show();
+        } catch (Exception ex) {
+            Toast.makeText(this, "MMS failed: " + ex.getMessage(), Toast.LENGTH_LONG).show();
         }
     }
 
@@ -109,18 +128,7 @@ public class SendMMSActivity extends AppCompatActivity {
 
     @Override
     public boolean onOptionsItemSelected(@NonNull MenuItem item) {
-        int itemId = item.getItemId();
-        if (itemId == R.id.send_sms) {
-            startActivity(new Intent(this, SendSMSActivity.class));
-            return true;
-        } else if (itemId == R.id.send_Email) {
-            startActivity(new Intent(this, SendEmailActivity.class));
-            return true;
-        } else if (itemId == R.id.recive_sms) {
-            startActivity(new Intent(this, SMSReceiverActivity.class));
-            return true;
-        } else if (itemId == R.id.send_MMS) {
-            startActivity(new Intent(this, SendMMSActivity.class));
+        if (MenuExcracted.handleMenuSelection(this, item)) {
             return true;
         }
         return super.onOptionsItemSelected(item);
